@@ -1,0 +1,13 @@
+{
+  "ndk": {"release": "r27d", "revision": "27.3.13750724", "sha1": "22105e410cf29afcf163760cc95522b9fb981121"},
+  "ninja": {
+    "version": "1.13.2",
+    "tag": "v1.13.2",
+    "commit": "3441b633c2fe2c494e958780ba0f4227b1327634",
+    "sha256": "bccc6197cd8c3ac2a439e26d6bf41506fe49c430cf3d593269a15379f24266ee"
+  },
+  "openssl": {
+    "version": "3.5.10",
+    "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+  }
+}

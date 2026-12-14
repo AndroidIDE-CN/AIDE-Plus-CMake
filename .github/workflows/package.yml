@@ -1,0 +1,57 @@
+name: package
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install tools
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends cmake ninja-build python3 curl unzip xz-utils make
+      - name: Build
+        run: python3 -m packager build "$VERSION" --jobs 4 --out out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ inputs.version }}
+          path: out/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+  smoke:
+    needs: package
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo systemctl start docker
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package-${{ inputs.version }}
+          path: out
+      - name: Smoke in Termux Android userspace
+        run: python3 -m packager smoke "$VERSION" --out out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-${{ inputs.version }}
+          path: out/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2

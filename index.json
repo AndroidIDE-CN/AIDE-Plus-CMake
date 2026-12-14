@@ -3,6 +3,30 @@
   "repository": "AndroidIDE-CN/AIDE-Plus-CMake",
   "packages": [
     {
+      "id": "cmake-4.5.1",
+      "kind": "cmake",
+      "version": "4.5.1",
+      "label": "CMake 4.5.1",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.5.1/cmake-4.5.1-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.5.1",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "5539e51d332a8f5792bff41d272dc1f7798ee60375f434692c169a928ee38c64",
+      "size": 18545520,
+      "expandedSize": 72014628,
+      "ninja": "1.13.2",
+      "source": "Kitware CMake 4.5.1 (2026-11-19) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1.tar.gz",
+        "sha256": "a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e",
+        "date": "2026-11-19"
+      },
+      "build": {
+        "packager": "c030ca0cebdfe8e9abbdada82d3c4b6ddfe1d8cd",
+        "date": "2026-12-14"
+      }
+    },
+    {
       "id": "cmake-4.1.2",
       "kind": "cmake",
       "version": "4.1.2",

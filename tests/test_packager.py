@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from packager.archive import make_archive
-from packager.build import patch_cmake
+from packager.build import api26_libuv, patch_cmake
 from packager.elf import dependencies
 from packager.index import check, filename, identify
 from packager.package import toolchain
@@ -12,6 +12,25 @@ from packager.upstream import CONFIG, SOURCES, api, checksum, key, select
 
 
 class PackagerTests(unittest.TestCase):
+    def test_libuv_keeps_fork_and_error_pipe(self):
+        text = '''static uv_once_t posix_spawn_init_once = UV_ONCE_INIT;
+static struct state { int flags; } posix_spawn_fncs;
+static void child(void) { execvp(file, args); }
+static void uv__spawn_init_posix_spawn(void) {}
+static int uv__spawn_and_init_child_fork(void) { return fork(); }
+static int spawn(void) {
+  uv_once(&posix_spawn_init_once, uv__spawn_init_posix_spawn);
+  if (posix_spawn()) return err;
+  /* This pipe is used by the parent */
+  return uv__spawn_and_init_child_fork();
+}'''
+        patched = api26_libuv(text)
+        self.assertNotIn('posix_spawn', patched)
+        self.assertIn('execvp(file, args)', patched)
+        self.assertIn('return fork()', patched)
+        self.assertIn('This pipe is used by the parent', patched)
+        self.assertEqual(patched, api26_libuv(patched))
+
     def test_android_shell_and_api26_libarchive(self):
         with tempfile.TemporaryDirectory() as temp:
             src = Path(temp)

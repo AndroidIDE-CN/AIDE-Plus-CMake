@@ -36,6 +36,21 @@ def patch_ninja(src):
 ''' + code[end:])
 
 
+def api26_libuv(text):
+    # Recent libuv builds the posix_spawn fast path even when its runtime
+    # probe selects fork. API 26 has no declarations for those functions.
+    init = 'static uv_once_t posix_spawn_init_once = UV_ONCE_INIT;'
+    if init not in text or 'static void uv__spawn_init_posix_spawn(void)' not in text:
+        return text
+    start = text.index(init)
+    end = text.index('} posix_spawn_fncs;', start) + len('} posix_spawn_fncs;')
+    impl = text.index('static void uv__spawn_init_posix_spawn(void)', end)
+    fallback = text.index('static int uv__spawn_and_init_child_fork(', impl)
+    call = text.index('  uv_once(&posix_spawn_init_once, uv__spawn_init_posix_spawn);', fallback)
+    pipe = text.index('  /* This pipe is used by the parent', call)
+    return text[:start] + text[end:impl] + text[fallback:call] + text[pipe:]
+
+
 def patch_cmake(src):
     # Legacy exec_program launches uname through a hard-coded Unix shell.
     command = src / 'Source/cmExecProgramCommand.cxx'
@@ -62,8 +77,9 @@ def patch_cmake(src):
     # bionic does not expose the Linux pthread affinity API at API 26.
     for path in (uv / 'src/unix/process.c', src / 'Source/cmAffinity.cxx'):
         if path.exists():
-            path.write_text(path.read_text().replace('defined(__linux__) || defined(__FreeBSD__)',
-                                                     'defined(__FreeBSD__)'))
+            text = path.read_text().replace('defined(__linux__) || defined(__FreeBSD__)',
+                                            'defined(__FreeBSD__)')
+            path.write_text(api26_libuv(text) if path.name == 'process.c' else text)
     path = src / 'Modules/CMakeDetermineSystem.cmake'
     text = path.read_text()
     # Standalone Android installations have no Termux PREFIX or API header.

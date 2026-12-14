@@ -2,8 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
-Builds official Kitware CMake source releases for **aarch64 Android** and includes Ninja in the same package. Releases are
-installed by AIDE+ from [`index.json`](index.json); the app does not bundle either executable.
+Builds official Kitware CMake source releases for **aarch64 Android** and includes Ninja in the same package.
+See [`index.json`](index.json) for the AIDE+ package feed and [RESULTS.md](RESULTS.md) for initial verification.
 
 ## Package and runtime
 
@@ -27,8 +27,8 @@ direct Android linker without relying on a glibc rootfs.
   downloaded source archive SHA-256 are verified.
 - **NDK r27d / 27.3.13750724**: the archive SHA-1 is pinned from Google's `repository2-3.xml`; `source.properties` must
   report the exact revision.
-- **OpenSSL 3.5.10** (for CMake releases that enable bundled curl TLS): official OpenSSL release source with its pinned
-  GitHub SHA-256.
+- **OpenSSL 3.5.10** (from 3.18.1 in this batch): official source with a pinned GitHub SHA-256. CMake 3.6.0 and
+  3.10.2 bundle older curl code incompatible with this OpenSSL. Use a newer CMake for built-in HTTPS downloads.
 
 Before a release can be published, the build checks every packaged ELF with `readelf`: AArch64 ELF64, PIE, the Android
 linker, allowed `NEEDED` libraries, no RPATH/RUNPATH, and all imported symbols present in the NDK API-26 stubs. The
@@ -80,13 +80,13 @@ rewriting the reported system name.
 
 ## Releases
 
-`ci.yml` checks unit tests and the index schema. `release.yml` can first be run manually for one version. It discovers
-the unshipped versions in descending order, packages them serially in a matrix, runs the arm64 smoke test, publishes
-only verified results and regenerates the index from Releases. The first canary is **CMake 4.1.2**; only after its
-Release, asset digest, index entry and Actions smoke link are confirmed should the daily schedule be enabled. The initial
-batch is capped at 20: the unique versions from the existing AIDE+ catalog plus the current latest official stable
-release. Subsequent official stable versions, including patch releases on older major/minor branches, are discovered
-from CMake's GitHub Releases. Preview releases are not selected.
+`ci.yml` checks unit tests and the index schema. Following the verified
+[4.1.2 canary](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49297875107), `release.yml` checks
+Kitware Releases daily at 03:17 UTC for stable versions, including patches on older branches. Each run selects up to 20
+missing versions, with at most eight concurrent builds and a per-version lock. Each version must pass its own arm64
+smoke test to publish. The final job rebuilds the index from all public releases even on partial failures or empty
+plans. Dispatch with `version` blank for discovery, or specify one version and `force=true` to replace an existing
+asset. Record persistent failures and reasons in `repository.json` under `skip` to exclude them from discovery.
 
 Top-level token permissions are empty. Build and smoke jobs are read-only; only publishing and index-update jobs request
 `contents: write`. Actions are pinned to commit SHA. Publishing can replace an asset only inside this repository's own

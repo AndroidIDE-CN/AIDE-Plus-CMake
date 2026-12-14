@@ -1,11 +1,13 @@
 name: release
 on:
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       version:
         description: One official version, or leave blank to build all missing versions.
         type: string
-        default: 4.1.2
+        default: ''
       force:
         description: Rebuild and replace this repository's release for one version.
         type: boolean

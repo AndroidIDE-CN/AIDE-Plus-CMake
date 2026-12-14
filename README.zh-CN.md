@@ -2,8 +2,8 @@
 
 [English](README.md)
 
-从 Kitware CMake 官方源码为 **aarch64 Android** 构建，并把 Ninja 放在同一个包中。AIDE+ 从
-[`index.json`](index.json) 安装 Release；应用不内置这两个可执行文件。
+从 Kitware CMake 官方源码为 **aarch64 Android** 构建，并把 Ninja 放在同一个包中。
+供 AIDE+ 接入的安装目录见 [`index.json`](index.json)，首批发布验证见 [RESULTS.md](RESULTS.md)。
 
 ## 包与运行环境
 
@@ -23,7 +23,8 @@
   `cmake-<版本>-SHA-256.txt`，按完整文件名唯一匹配并在解压前核对源码 SHA-256。
 - **Ninja 1.13.2**：固定到 `ninja-build/ninja` 官方发布标签和提交；核对标签指向的提交，并校验下载的源码归档 SHA-256。
 - **NDK r27d / 27.3.13750724**：固定 Google `repository2-3.xml` 发布的 SHA-1，且检查 `source.properties` 中的确切版本。
-- **OpenSSL 3.5.10**（需要捆绑 curl TLS 的 CMake 版本）：官方源码 Release 与固定 GitHub SHA-256。
+- **OpenSSL 3.5.10**（本批 3.18.1 起）：官方源码 Release 与固定 GitHub SHA-256。3.6.0 和 3.10.2
+  内置的旧版 curl 不兼容此 OpenSSL，不启用内置 HTTPS 下载；需要 HTTPS 时请选择较新的 CMake。
 
 发布前用 `readelf` 检查包内全部 ELF：AArch64 ELF64、PIE、Android linker、动态库依赖均在允许范围、无
 RPATH/RUNPATH，所有导入符号都能在 NDK API-26 stubs 中解析。归档只有一个顶层目录；路径、权限、uid/gid
@@ -67,11 +68,11 @@ Ninja 版本，CMake 按版本从新到旧排序。索引条目沿用 `Toolchain
 
 ## 发布
 
-`ci.yml` 运行单测和索引检查。`release.yml` 可先手动指定一个版本；它按版本从新到旧发现尚未发布的版本，
-逐个构建，运行 arm64 冒烟，通过后才发布，并根据全部 Releases 更新索引。第一轮先手动发布 **CMake 4.1.2**；
-确认 Release、资产摘要、索引条目和 Actions 冒烟结果后，再单独启用每日计划任务。首批上限 20：AIDE+ 当前
-目录中去重后的全部版本，加当前上游最新正式版。以后每天发现 CMake 官方稳定版，包括旧 major/minor 分支的
-补丁版；不自动接收预览版。
+`ci.yml` 运行单测和索引检查。[4.1.2 首次发布](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49297875107)
+验证通过后，`release.yml` 每天 03:17 UTC 检查 Kitware 正式版（含旧分支补丁版，不含预览版）。每次最多
+20 个版本，并行上限 8，同版本互斥。每个版本独立通过 arm64 冒烟才发布，个别失败不阻止其他版本入库。
+最后从全部公开 Release 重建索引，即使本轮没有新包也能修复索引。手动运行可指定 `version`，留空自动补齐；
+仅在指定版本且 `force=true` 时重打已发布版本。确认无法构建的版本在 `repository.json` 的 `skip` 中记录原因。
 
 工作流顶层权限为空；构建与冒烟只读，只有 Release 和索引更新 job 申请 `contents: write`。第三方 Actions
 固定到提交 SHA。仅允许替换本仓库自有 Release 的资产，不改动其他仓库的 Release。

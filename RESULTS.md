@@ -1,36 +1,54 @@
-# AIDE-Plus-CMake release report
+# AIDE-Plus-CMake 首批发布报告 · 2026-12-14
 
-Updated after a completed canary and each initial release batch.
+**20/20 已发布，全部通过原生 arm64 冒烟，无跳过或遗留失败。** 覆盖 AIDE+ 目录去重后的 19 个版本和
+Kitware 当时的最新正式版 4.5.1。每包均含 Ninja 1.13.2，目标为 aarch64 Android 8+（`minApi: 26`）。
 
-## Repository and workflow
+## 仓库与工作流
 
-* Repository: <https://github.com/AndroidIDE-CN/AIDE-Plus-CMake>
-* Main-branch index: <https://raw.githubusercontent.com/AndroidIDE-CN/AIDE-Plus-CMake/main/index.json>
-* CI: `.github/workflows/ci.yml` — unit tests and index validation.
-* Release: `.github/workflows/release.yml` — manual canary; after validation, daily planning can be enabled; no more than
-  20 versions per run.
-* Package/smoke: `.github/workflows/package.yml` — source cross-build on x86_64 then smoke on native arm64 Android
-  userspace before any Release is published.
+- 公开仓库（MIT）：<https://github.com/AndroidIDE-CN/AIDE-Plus-CMake>
+- 索引：<https://raw.githubusercontent.com/AndroidIDE-CN/AIDE-Plus-CMake/main/index.json>
+- `ci.yml`：PR 和 main 推送运行单测与索引检查。[打包代码 CI](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49305657999) 通过，11 项本地单测通过。
+- `release.yml`：先手动验证 [4.1.2](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49297875107)，确认公开资产和索引后启用每日 03:17 UTC 检查。手动留空版本可补齐，指定版本并设置 `force=true` 可在原标签下重打。仅跟踪正式版，含旧分支补丁版；每轮最多 20 个，最多并行 8 个，同版本互斥。
+- `package.yml`：核对 Kitware 源码官方 SHA-256、Ninja 官方标签提交及源码摘要、Google NDK r27d 摘要与版本。在 x86_64 上交叉编译，`readelf` 校验全部 ELF 的 AArch64 动态 PIE、`/system/bin/linker64`、系统库白名单及 API 26 符号。对同一安装树打包两次，要求摘要一致。
+- 各版本独立冒烟后才发布，最后按全部公开 Release 重建 `main/index.json`，推送冲突则重新生成。下表逐条核对了公开资产名、URL、GitHub SHA-256、字节数、构建提交、冒烟与发布任务，以及 raw 索引和本地索引。另下载了公开的 4.1.2 归档，重新计算 SHA-256 并对比目录。
 
-## Release ledger
+## 逐版验证
 
-No canary has been run yet. A version is listed here only after its public asset, digest, size, arm64 smoke result and
-Actions run are observed.
+在 `ubuntu-24.04-arm` 的 Termux Android 用户态执行 CMake、CTest、CPack、Ninja 版本检查，配置工程并断言 `CMAKE_HOST_SYSTEM_NAME`，通过 `cmake --build` 启动 Ninja、`/system/bin/sh` 和 `cmake -E copy`，核对输出文件内容。下表 PASS 链接指向该版本的冒烟任务。没有在 Android 8 真机或 AIDE+ 内实际运行 uProot，也没有用这些包交叉编译 C/C++ 示例。
 
-| Tag | Asset | SHA-256 | Bytes | Smoke | Actions run |
+| 标签 | 资产 | SHA-256 | 字节 | 宿主名 | arm64 冒烟 |
 |---|---|---|---:|---|---|
-| (pending) | | | | | |
+| [4.5.1](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/4.5.1) | [cmake-4.5.1-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.5.1/cmake-4.5.1-aarch64-linux-android.tar.xz) | `5539e51d332a8f5792bff41d272dc1f7798ee60375f434692c169a928ee38c64` | 18545520 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49305658212/job/151714822754) |
+| [4.1.2](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/4.1.2) | [cmake-4.1.2-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.1.2/cmake-4.1.2-aarch64-linux-android.tar.xz) | `8a3a91b637760967206e81b53206afb8584efa7c726cbf649f3d10bab6880538` | 16991676 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49297875107/job/151687293538) |
+| [4.1.1](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/4.1.1) | [cmake-4.1.1-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.1.1/cmake-4.1.1-aarch64-linux-android.tar.xz) | `0ce4b773459fa3785810d2647f11b17e4375b69a982b601fbea84ca538b331fa` | 16984304 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151695261328) |
+| [4.1.0](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/4.1.0) | [cmake-4.1.0-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.1.0/cmake-4.1.0-aarch64-linux-android.tar.xz) | `acdc63403aab61f14d2cb0f52a24d4aedb12099300ecf5d6197806367ce5f11b` | 16992960 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151696305469) |
+| [4.0.3](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/4.0.3) | [cmake-4.0.3-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.0.3/cmake-4.0.3-aarch64-linux-android.tar.xz) | `1a1fc173fd653333311dbfd7341c573f540cfb5caa9ab5d291ad1a41f4b8ff6a` | 16823392 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151695362100) |
+| [4.0.2](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/4.0.2) | [cmake-4.0.2-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.0.2/cmake-4.0.2-aarch64-linux-android.tar.xz) | `6f21211a082eec2950b568a1cd8db384985ecea80a5b6eb4f02300524e677bd2` | 16814896 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151695530071) |
+| [3.31.6](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.31.6) | [cmake-3.31.6-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.31.6/cmake-3.31.6-aarch64-linux-android.tar.xz) | `fb384272f913d8bca160d20081ad783c9df9cf0472ff7b3a7de8ddc26eb39d64` | 16726372 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151696814642) |
+| [3.31.5](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.31.5) | [cmake-3.31.5-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.31.5/cmake-3.31.5-aarch64-linux-android.tar.xz) | `694f2e71557d2ef3cec578ec4aa4a063bcc23b868c85eef0c27dff927854e79e` | 16735080 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151694641936) |
+| [3.31.4](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.31.4) | [cmake-3.31.4-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.31.4/cmake-3.31.4-aarch64-linux-android.tar.xz) | `285d0d072bf58acc9a616e3b40ca3900956f71b05481925968a0b36d57b1ffe7` | 16726988 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151695387602) |
+| [3.31.1](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.31.1) | [cmake-3.31.1-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.31.1/cmake-3.31.1-aarch64-linux-android.tar.xz) | `156f36370de7a1abe4d4c2636a6d7df9c24e0ce2840342f1fbced1e448447b73` | 16730688 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151697733844) |
+| [3.31.0](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.31.0) | [cmake-3.31.0-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.31.0/cmake-3.31.0-aarch64-linux-android.tar.xz) | `0804954514de797705e8f588bbfd0b5e89e3f52aebfbcd60182f6c346919ef1c` | 16718316 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151700821485) |
+| [3.30.5](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.30.5) | [cmake-3.30.5-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.30.5/cmake-3.30.5-aarch64-linux-android.tar.xz) | `c20dad38194fc6c7c9374fee2b436fbe0e2b3d2660f158c142f0e57c1afe6cd9` | 16435732 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151700029928) |
+| [3.30.4](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.30.4) | [cmake-3.30.4-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.30.4/cmake-3.30.4-aarch64-linux-android.tar.xz) | `6c311474455c7af86924797b3562f5627ccb2d668e58e609facb12656bd4fa0c` | 16433880 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151700035113) |
+| [3.30.3](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.30.3) | [cmake-3.30.3-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.30.3/cmake-3.30.3-aarch64-linux-android.tar.xz) | `63769278208761e89c83566d7cab6dc63589b5eaf6408817c8d71478ce93c863` | 16443212 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151700188119) |
+| [3.29.3](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.29.3) | [cmake-3.29.3-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.29.3/cmake-3.29.3-aarch64-linux-android.tar.xz) | `f973bb27e3ada5735ad53cdf845fe7955bbc55ddea59d93e4a7ff8a11404b135` | 16442324 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151700518985) |
+| [3.25.1](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.25.1) | [cmake-3.25.1-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.25.1/cmake-3.25.1-aarch64-linux-android.tar.xz) | `42913278ec7a92dc5a3db8cfa852afd553046a877a75f2969b8b03140f1b72a1` | 15180648 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151700898004) |
+| [3.22.1](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.22.1) | [cmake-3.22.1-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.22.1/cmake-3.22.1-aarch64-linux-android.tar.xz) | `ea20e6e52f044f32edc12504c700e4fb5d8896778e1b6a5d86640c8a278745be` | 14648280 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151700665250) |
+| [3.18.1](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.18.1) | [cmake-3.18.1-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.18.1/cmake-3.18.1-aarch64-linux-android.tar.xz) | `18d1458c6c6d687d94f4d4860db7c5c6bdfa2fff13cc6ff534a6c9520e11c8f2` | 13794256 | Android | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151701401661) |
+| [3.10.2](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.10.2) | [cmake-3.10.2-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.10.2/cmake-3.10.2-aarch64-linux-android.tar.xz) | `911d68e57a634b9b1c5b215ec577a0df53f2c2c3087f6572de1de1e666631adb` | 4292056 | Linux | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276/job/151703019366) |
+| [3.6.0](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/tag/3.6.0) | [cmake-3.6.0-aarch64-linux-android.tar.xz](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.6.0/cmake-3.6.0-aarch64-linux-android.tar.xz) | `6b50b47f1fce1e710e227e64f50486431571879863778489d68e91a4ef509e06` | 3958868 | Linux | [PASS](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49304460501/job/151707126761) |
 
-First canary: CMake 4.1.2. Planned unique versions (newest first):
+## 失败及修复
 
-`4.5.1, 4.1.2, 4.1.1, 4.1.0, 4.0.3, 4.0.2, 3.31.6, 3.31.5, 3.31.4, 3.31.1, 3.31.0, 3.30.5, 3.30.4, 3.30.3, 3.29.3, 3.25.1, 3.22.1, 3.18.1, 3.10.2, 3.6.0`.
+- 4.1.2 首次遇到 [GitHub API 匿名限流](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49294920640)，随后遇到 [容器入口权限错误](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49295805303)。改为只读 API 请求和 UID 1000 直接执行 Android shell 后通过。
+- [批量运行](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49300350276) 发布 17 个版本。3.6.0 的 `exec_program` 硬编码 `/bin/sh`，改为 `/system/bin/sh` 后 [补发成功](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49304460501)。3.6.0 和 3.10.2 的旧 curl 未启用内置 HTTPS 下载。
+- 4.5.1 的 libarchive 要求 `iconv`，新版 libuv 还会编译 `posix_spawn` 调用。为保留 API 26，选择不启用 iconv 的归档实现及 libuv 自带的 `fork`/`exec` 路径，[单独构建发布通过](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49305658212)。归档文件名涉及旧字符集的转码能力有限。
 
-## Verification and integration notes
+## Homu 对比与 AIDE+ 接入
 
-* The caller AIDE+ repository remains read-only. Its current `ToolchainCatalog` consumes a JSON array; adapt the remote
-  `index.json` object's `packages` array. Replace old entries with matching `id`/version/directory rather than append
-  duplicates. Install path: `android-sdk/cmake/<version>`.
-* `ToolchainInstaller` requires `bin/cmake` and `bin/ninja`; package root and file names satisfy that contract. Its NDK
-  host tag patch is separate from the runtime CMake host name.
-* Observed Homu host names by version and 4.1.2 tree comparison: [`docs/research.md`](docs/research.md).
-* Versions that fail build or smoke are recorded with the observed log/error and are not retried indefinitely.
+4.1.2 去掉归档顶层目录后比较：Homu 有 3,913 个普通文件，本包 3,932 个。工具与运行时路径一致；仅少 `share/cmake-4.1/Modules/Internal/CPack/.gitattributes` 和 `share/cmake-4.1/Templates/.gitattributes`，多 `licenses/` 下 20 份文件及 `NOTICE-ANDROID.txt`。四个工具均自行编译，未复用 Homu 脚本或二进制。
+
+实测 Homu 3.6.0、3.10.2 报告 `Linux`，3.18.1、3.22.1、4.1.2 报告 `Android`。新包对应版本均一致。`ToolchainInstaller` 的 `CMAKE_ANDROID_HOST` / `CMAKE_LINUX_HOST` 处理的是 NDK 工具链文件的宿主标签选择，不需要为这些包修改。详见[调研记录](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/blob/main/docs/research.md)。
+
+`ToolchainCatalog` 目前读取数组。远端接入时校验 `format=1`、`repository`，将 `packages` 数组映射到 `ToolchainPackage`。沿用 `id`、`kind=cmake`、`version`、`label`、`url`、`sha256`、`size`、`expandedSize`、`archiveRoot`、`minApi`、`prerelease` 和 `source`；`ninja` 表示同包 Ninja 版本，`upstream` 和 `build` 用于追溯。按版本、ID 和实际目录去重，替换旧来源，避免与旧 `directoryName` 别名冲突。去掉 `cmake-<版本>/` 顶层目录后安装到 `android-sdk/cmake/<版本>`，保留 `bin/cmake` 和 `bin/ninja`。没有修改 AIDE+ 主仓库。

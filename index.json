@@ -433,6 +433,30 @@
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
       }
+    },
+    {
+      "id": "cmake-3.6.0",
+      "kind": "cmake",
+      "version": "3.6.0",
+      "label": "CMake 3.6.0",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/3.6.0/cmake-3.6.0-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-3.6.0",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "6b50b47f1fce1e710e227e64f50486431571879863778489d68e91a4ef509e06",
+      "size": 3958868,
+      "expandedSize": 25420146,
+      "ninja": "1.13.2",
+      "source": "Kitware CMake 3.6.0 (2016-07-07) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v3.6.0/cmake-3.6.0.tar.gz",
+        "sha256": "fd05ed40cc40ef9ef99fac7b0ece2e0b871858a82feade48546f5d2940147670",
+        "date": "2016-07-07"
+      },
+      "build": {
+        "packager": "74286e99b0b5782c8d199d6235122fd88870c769",
+        "date": "2026-12-14"
+      }
     }
   ]
 }

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from packager.archive import make_archive
+from packager.build import patch_cmake
 from packager.elf import dependencies
 from packager.index import check, filename, identify
 from packager.package import toolchain
@@ -11,6 +12,23 @@ from packager.upstream import CONFIG, SOURCES, api, checksum, key, select
 
 
 class PackagerTests(unittest.TestCase):
+    def test_android_shell_and_api26_libarchive(self):
+        with tempfile.TemporaryDirectory() as temp:
+            src = Path(temp)
+            (src/'Modules').mkdir()
+            (src/'Source/Modules').mkdir(parents=True)
+            host = src/'Modules/CMakeDetermineSystem.cmake'
+            host.write_text('exec_program(uname ARGS -s OUTPUT_VARIABLE CMAKE_HOST_SYSTEM_NAME)')
+            command = src/'Source/cmExecProgramCommand.cxx'
+            command.write_text('const char* cmd[] = { "/bin/sh", "-c", command, 0 };')
+            utilities = src/'Source/Modules/CMakeBuildUtilities.cmake'
+            utilities.write_text('set(ENABLE_ICONV ON)\nset(ENABLE_BZip2 ON)\n')
+            patch_cmake(src)
+            patch_cmake(src)
+            self.assertIn('"/system/bin/sh", "-c"', command.read_text())
+            self.assertEqual(utilities.read_text(), 'set(ENABLE_ICONV OFF)\nset(ENABLE_BZip2 ON)\n')
+            self.assertIn('exec_program(uname', host.read_text())
+
     def test_cmake_versions_are_official(self):
         self.assertEqual(key('4.1.2'), (4, 1, 2))
         for value in ('v4.1.2', '4.1', '4.1.2-1', '../4.1.2'):

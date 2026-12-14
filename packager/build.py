@@ -37,6 +37,15 @@ def patch_ninja(src):
 
 
 def patch_cmake(src):
+    # Legacy exec_program launches uname through a hard-coded Unix shell.
+    command = src / 'Source/cmExecProgramCommand.cxx'
+    if command.exists():
+        command.write_text(command.read_text().replace('"/bin/sh"', '"/system/bin/sh"'))
+    # bionic added iconv in API 28. CMake 4.5 overrides the cache option
+    # in the parent scope, so select libarchive's no-iconv path there.
+    utilities = src / 'Source/Modules/CMakeBuildUtilities.cmake'
+    if utilities.exists():
+        utilities.write_text(utilities.read_text().replace('set(ENABLE_ICONV ON)', 'set(ENABLE_ICONV OFF)'))
     # 64-bit bionic already has wide off_t. Android's separate libarchive
     # compatibility header is not distributed in the upstream tarball.
     la = src / 'Utilities/cmlibarchive/libarchive'

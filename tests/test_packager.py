@@ -7,7 +7,7 @@ from packager.archive import make_archive
 from packager.elf import dependencies
 from packager.index import check, filename, identify
 from packager.package import toolchain
-from packager.upstream import CONFIG, SOURCES, checksum, key, select
+from packager.upstream import CONFIG, SOURCES, api, checksum, key, select
 
 
 class PackagerTests(unittest.TestCase):
@@ -45,6 +45,16 @@ class PackagerTests(unittest.TestCase):
         self.assertEqual(checksum('a'*64+'  cmake-4.1.2.tar.gz\n','cmake-4.1.2.tar.gz'),'a'*64)
         with self.assertRaises(ValueError): checksum('a'*64+' other.tar.gz\n','cmake-4.1.2.tar.gz')
         with self.assertRaises(ValueError): checksum(('a'*64+' cmake.tar.gz\n')*2,'cmake.tar.gz')
+
+    def test_github_api_uses_available_token(self):
+        import io
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ, {'GH_TOKEN':'fixture-token'}), \
+             patch('packager.upstream.urllib.request.urlopen', return_value=io.BytesIO(b'{}')) as urlopen:
+            self.assertEqual(api('Kitware/CMake/releases/tags/v4.1.2'), {})
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.get_header('Authorization'), 'Bearer fixture-token')
 
     def test_elf_policy_rejects_static_wrong_interpreter_and_glibc(self):
         good = 'ELF64 AArch64 Type: DYN DYNAMIC [Requesting program interpreter: /system/bin/linker64] (FLAGS_1) PIE (NEEDED) [libc.so]'

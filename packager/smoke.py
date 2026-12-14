@@ -23,6 +23,8 @@ def smoke(folder, v):
                 raise ValueError('Invalid layout or expanded size')
             tar.extractall(tmp, filter='data')
         host = 'Linux' if key(v) < (3, 18, 0) else 'Android'
-        run('docker', 'run', '--rm', '--network=none', '--cap-drop=ALL', '--entrypoint', '/entrypoint.sh',
+        # The image normally uses su to become the owner of the Termux home.
+        run('docker', 'run', '--rm', '--network=none', '--cap-drop=ALL', '--user', '1000:1000',
+            '--entrypoint', '/system/bin/sh',
             '-v', f'{root}:/pkg:ro', '-v', f'{ROOT}/scripts/smoke.sh:/smoke.sh:ro',
-            IMAGE, '/data/data/com.termux/files/usr/bin/sh', '/smoke.sh', v, p['ninja'], host)
+            IMAGE, '/smoke.sh', v, p['ninja'], host)

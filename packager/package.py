@@ -89,6 +89,9 @@ def build(v, output, ndk_path=None, jobs=4):
         cmake = source(work, 'cmake-'+v, upstream['url'], upstream['sha256'])
         spec = SOURCES['ninja']
         commit = ninja_commit()
+        # Only GitHub API reads need credentials, never the source build systems.
+        os.environ.pop('GH_TOKEN', None)
+        os.environ.pop('GITHUB_TOKEN', None)
         url = 'https://codeload.github.com/ninja-build/ninja/tar.gz/' + spec['commit']
         ninja = source(work, 'ninja-'+commit, url, spec['sha256'])
         ndk = toolchain(work, ndk_path)

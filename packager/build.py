@@ -37,6 +37,9 @@ def patch_ninja(src):
 
 
 def api26_libuv(text):
+    # Older libuv already excludes this implementation on every non-Apple host.
+    if '#if defined(UV_USE_APPLE_POSIX_SPAWN)' in text:
+        return text
     # Recent libuv builds the posix_spawn fast path even when its runtime
     # probe selects fork. API 26 has no declarations for those functions.
     init = 'static uv_once_t posix_spawn_init_once = UV_ONCE_INIT;'

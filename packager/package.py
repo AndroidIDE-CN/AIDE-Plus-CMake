@@ -76,6 +76,8 @@ def notices(root, cmake, ninja, ndk, tls, upstream):
         name = 'openssl-' + SOURCES['openssl']['version']
         shutil.copyfile(cmake.parent/name/'LICENSE.txt', licenses/'OpenSSL-LICENSE.txt')
         text += f'OpenSSL https://github.com/openssl/openssl/releases/tag/{name}\n'
+    else:
+        text += 'Built without built-in HTTPS download support (legacy bundled curl).\n'
     (root/'NOTICE-ANDROID.txt').write_text(text)
 
 

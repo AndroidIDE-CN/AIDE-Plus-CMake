@@ -22,7 +22,8 @@ def smoke(folder, v):
                     or sum(m.size for m in members if m.isfile()) != p['expandedSize']):
                 raise ValueError('Invalid layout or expanded size')
             tar.extractall(tmp, filter='data')
-        host = 'Linux' if key(v) < (3, 18, 0) else 'Android'
+        # cmStateSnapshot::SetDefaultDefinitions checks __ANDROID__ since 3.17.
+        host = 'Linux' if key(v) < (3, 17, 0) else 'Android'
         # The image normally uses su to become the owner of the Termux home.
         run('docker', 'run', '--rm', '--network=none', '--cap-drop=ALL', '--user', '1000:1000',
             '--entrypoint', '/system/bin/sh',

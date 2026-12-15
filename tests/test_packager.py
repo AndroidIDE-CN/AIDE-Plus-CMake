@@ -12,6 +12,15 @@ from packager.upstream import SOURCES, api, checksum, key, sdk_versions, select
 
 
 class PackagerTests(unittest.TestCase):
+    def test_libuv_apple_only_spawn_needs_no_patch(self):
+        text = '''#if defined(UV_USE_APPLE_POSIX_SPAWN)
+static uv_once_t posix_spawn_init_once = UV_ONCE_INIT;
+static uv__posix_spawn_fncs_t posix_spawn_fncs;
+static void uv__spawn_init_posix_spawn(void) {}
+#endif
+static int uv__spawn_and_init_child_fork(void) { return fork(); }'''
+        self.assertEqual(api26_libuv(text), text)
+
     def test_libuv_keeps_fork_and_error_pipe(self):
         text = '''static uv_once_t posix_spawn_init_once = UV_ONCE_INIT;
 static struct state { int flags; } posix_spawn_fncs;

@@ -23,12 +23,16 @@ def diagnostic(job):
         return reason
     log = re.sub(r'\x1b\[[0-9;]*m', '', result.stdout.decode('utf-8', errors='replace'))
     lines = [re.sub(r'^\d{4}-\S+\s+', '', line) for line in log.splitlines()]
+    fallback = ''
     for i, line in enumerate(lines):
-        if re.search(r'(?:fatal )?error: |CMake Error|^curl: \(|^##\[error\]|^FAILED: |^\w+Error:', line, re.I):
+        if line.startswith(('##[error]', 'FAILED: ')):
+            fallback = fallback or line
+        elif re.search(r'error: |CMake Error|^curl: \(|^HTTP [45][0-9]{2}|undefined symbol:', line, re.I):
             if 'CMake Error' in line and i+1 < len(lines):
                 line += ' ' + lines[i+1]
-            return reason + ' — ' + ' '.join(line.split())[:350]
-    return reason
+            fallback = line
+            break
+    return reason + ' — ' + ' '.join(fallback.split())[:350] if fallback else reason
 
 
 def reconcile(state, versions, published, jobs, run):

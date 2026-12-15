@@ -46,6 +46,10 @@ class FailureTests(unittest.TestCase):
         run.return_value.stderr = b''
         run.return_value.stdout = b'CMake Error at CMakeLists.txt:12\n  iconv is required\n'
         self.assertIn('iconv is required', diagnostic(dict(id=1, steps=[], name='Build', conclusion='failure')))
+        run.return_value.stdout = b'HTTP 403: Resource not accessible by integration\n##[error]exit code 1'
+        self.assertIn('HTTP 403', diagnostic(dict(id=1, steps=[], name='Publish', conclusion='failure')))
+        run.return_value.stdout = b'FAILED: cmake\nfile.c:10: error: undeclared identifier\n'
+        self.assertIn('undeclared identifier', diagnostic(dict(id=1, steps=[], name='Build', conclusion='failure')))
 
     @patch('packager.failures.write')
     @patch('packager.failures.pages')

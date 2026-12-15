@@ -8,9 +8,10 @@ for attempt in 1 2 3 4 5; do
   git checkout --quiet -B main origin/main
   python3 -m packager index
   python3 -m packager check
-  git add index.json
+  python3 -m packager failures
+  git add index.json failed.json
   if git diff --cached --quiet; then exit 0; fi
-  git commit -m 'chore: 更新 CMake 工具链索引'
+  git commit -m 'chore: 更新 CMake 工具链索引与构建状态'
   if git push origin HEAD:main; then exit 0; fi
   sleep $((attempt * 5))
 done

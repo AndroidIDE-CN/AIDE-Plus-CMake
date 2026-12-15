@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+from .failures import update_failures, update_issues
 from .index import check, make_index, notes, verify_output
 from .package import build
 from .smoke import smoke
@@ -16,6 +17,8 @@ def main():
     p.add_argument('--force', action='store_true')
     sub.add_parser('index')
     sub.add_parser('check')
+    sub.add_parser('failures')
+    sub.add_parser('issues')
     for command in ('build', 'smoke', 'verify'):
         p = sub.add_parser(command)
         p.add_argument('version')
@@ -38,6 +41,10 @@ def main():
         smoke(args.out, args.version)
     elif args.command == 'index':
         make_index()
+    elif args.command == 'failures':
+        update_failures()
+    elif args.command == 'issues':
+        update_issues()
     else:
         index = json.loads(Path('index.json').read_text())
         check(index)

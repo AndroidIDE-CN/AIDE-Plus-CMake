@@ -28,6 +28,506 @@
       "companions": []
     },
     {
+      "id": "cmake-4.5.0",
+      "kind": "cmake",
+      "version": "4.5.0",
+      "label": "CMake 4.5.0",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.5.0/cmake-4.5.0-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.5.0",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "2566abf836bd39381e7b2b187c2dfe4a9c27d66cabfb7f4621ddbf9cfebbd21c",
+      "size": 18543312,
+      "expandedSize": 72011248,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.5.0 (2026-11-12) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.5.0/cmake-4.5.0.tar.gz",
+        "sha256": "424352d6133e8455e020da787008e8dc67abb18820af3532572ab35657e49213",
+        "date": "2026-11-12"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.4.5",
+      "kind": "cmake",
+      "version": "4.4.5",
+      "label": "CMake 4.4.5",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.4.5/cmake-4.4.5-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.4.5",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "5dff073be204569787d2b9795f4bbf86a1e1cc364b5de217775e8f601a6c2ab7",
+      "size": 18056776,
+      "expandedSize": 69893873,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.4.5 (2026-10-27) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5.tar.gz",
+        "sha256": "a0c54c88abb8078dd8eccadb717fc6bb194bf18e7d44c86309910288886e04e2",
+        "date": "2026-10-27"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.4.4",
+      "kind": "cmake",
+      "version": "4.4.4",
+      "label": "CMake 4.4.4",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.4.4/cmake-4.4.4-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.4.4",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "7a6f59e48148c50db1e098ed91d7f330898280fe690153af2a0d6ed0617520df",
+      "size": 18057384,
+      "expandedSize": 69892893,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.4.4 (2026-10-02) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4.tar.gz",
+        "sha256": "bd24c30d80a7744ae84b845ff080cc8453b06c622ef01066564108e9cefc44cf",
+        "date": "2026-10-02"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.4.3",
+      "kind": "cmake",
+      "version": "4.4.3",
+      "label": "CMake 4.4.3",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.4.3/cmake-4.4.3-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.4.3",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "ca9a09b8196576e070e33faddfa3c17551a1b67e429ed91c5af448cd28d3585e",
+      "size": 18053696,
+      "expandedSize": 69894024,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.4.3 (2026-08-25) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.4.3/cmake-4.4.3.tar.gz",
+        "sha256": "c46400618b4f1f2b43507f24fb22f3ae830c3416cf23b776e16e1d413aa892f0",
+        "date": "2026-08-25"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.4.2",
+      "kind": "cmake",
+      "version": "4.4.2",
+      "label": "CMake 4.4.2",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.4.2/cmake-4.4.2-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.4.2",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "4061054ff6875d753f152eed7264327f06721b5e0deaa26da14a014895962cc9",
+      "size": 18047364,
+      "expandedSize": 69904919,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.4.2 (2026-07-31) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.4.2/cmake-4.4.2.tar.gz",
+        "sha256": "1db9e61e60b6e0874c86386340b910382f3c5e75b9fbfb44d122063129a2789d",
+        "date": "2026-07-31"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.4.1",
+      "kind": "cmake",
+      "version": "4.4.1",
+      "label": "CMake 4.4.1",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.4.1/cmake-4.4.1-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.4.1",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "884449cb9fc0356c2ae0ab1ec859490f38107c299b6f98a4933c2aae660d693e",
+      "size": 18038248,
+      "expandedSize": 69903507,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.4.1 (2026-07-28) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.4.1/cmake-4.4.1.tar.gz",
+        "sha256": "95d4721f3625fb0d9d6ca480dd59a46c84b4c157f7fadd2e9b179ef9c871174d",
+        "date": "2026-07-28"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.4.0",
+      "kind": "cmake",
+      "version": "4.4.0",
+      "label": "CMake 4.4.0",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.4.0/cmake-4.4.0-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.4.0",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "c1a3e8608e8c4e1415a1ff60bb96458a9b1d42148f09fd4fd3670694ff1bf051",
+      "size": 18033248,
+      "expandedSize": 69894984,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.4.0 (2026-07-09) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.4.0/cmake-4.4.0.tar.gz",
+        "sha256": "65757f442fdd242e27f1728fc26dc0cba4164f7a0791a5c788631c00080369bc",
+        "date": "2026-07-09"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.3.6",
+      "kind": "cmake",
+      "version": "4.3.6",
+      "label": "CMake 4.3.6",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.3.6/cmake-4.3.6-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.3.6",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "37dd7bedcf7ad7e0b86a21292d787a972518855f87fe7f5fba500813eadd19d3",
+      "size": 17713552,
+      "expandedSize": 68332056,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.3.6 (2026-10-27) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.3.6/cmake-4.3.6.tar.gz",
+        "sha256": "52203d4b31fdb20e8b8b630b98f6381f1d037fd2c1eb758d4271455f132d1eed",
+        "date": "2026-10-27"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.3.5",
+      "kind": "cmake",
+      "version": "4.3.5",
+      "label": "CMake 4.3.5",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.3.5/cmake-4.3.5-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.3.5",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "c3843822f4115bcd3569815fa2ae08ee7e30f2186b314577968093cd3db308fc",
+      "size": 17722964,
+      "expandedSize": 68331641,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.3.5 (2026-09-04) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.3.5/cmake-4.3.5.tar.gz",
+        "sha256": "24fc974191ef48da4ff309671fdb5989f43e07ecde0e2589eaf9d72672d8612b",
+        "date": "2026-09-04"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.3.4",
+      "kind": "cmake",
+      "version": "4.3.4",
+      "label": "CMake 4.3.4",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.3.4/cmake-4.3.4-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.3.4",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "4a4dcf5010f4354ea6f9040cde1e4fac51993885942629d302ff4e17d5f847d9",
+      "size": 17724384,
+      "expandedSize": 68330457,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.3.4 (2026-06-17) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.3.4/cmake-4.3.4.tar.gz",
+        "sha256": "fdeff897b9eb49d764539f2b1edc6eb7e1440df325678a97c1978499e931adda",
+        "date": "2026-06-17"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.3.3",
+      "kind": "cmake",
+      "version": "4.3.3",
+      "label": "CMake 4.3.3",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.3.3/cmake-4.3.3-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.3.3",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "ae019a49cb42a877957b6f962c41ad9b6cf68861318d64bfecc135e57eb9e751",
+      "size": 17709052,
+      "expandedSize": 68293707,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.3.3 (2026-05-21) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.3.3/cmake-4.3.3.tar.gz",
+        "sha256": "cba4bb7a44edf2877bb6f059932896383babe435b3a8c3b5df48b4aa41c9bb85",
+        "date": "2026-05-21"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.3.2",
+      "kind": "cmake",
+      "version": "4.3.2",
+      "label": "CMake 4.3.2",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.3.2/cmake-4.3.2-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.3.2",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "9377cbe75730b8e27969db0708144163d084a29776c98da4b255578bb7d8a6a0",
+      "size": 17718716,
+      "expandedSize": 68288347,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.3.2 (2026-04-21) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.3.2/cmake-4.3.2.tar.gz",
+        "sha256": "b0231eb39b3c3cabdc568c619df78208a7bd95ea10c9b2236d61218bac1b367d",
+        "date": "2026-04-21"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.3.1",
+      "kind": "cmake",
+      "version": "4.3.1",
+      "label": "CMake 4.3.1",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.3.1/cmake-4.3.1-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.3.1",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "ca841ab6357faf5eb543de9d162cc59bf21b27ec308acf67f54aacc536424ae6",
+      "size": 17708676,
+      "expandedSize": 68283131,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.3.1 (2026-03-27) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.3.1/cmake-4.3.1.tar.gz",
+        "sha256": "0798f4be7a1a406a419ac32db90c2956936fecbf50db3057d7af47d69a2d7edb",
+        "date": "2026-03-27"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.3.0",
+      "kind": "cmake",
+      "version": "4.3.0",
+      "label": "CMake 4.3.0",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.3.0/cmake-4.3.0-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.3.0",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "a6b55c5207e23bf737dfac6034c4b307cb8eee2792fb3890895cf27b2dbac404",
+      "size": 17688444,
+      "expandedSize": 68245691,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.3.0 (2026-03-17) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.3.0/cmake-4.3.0.tar.gz",
+        "sha256": "f51b3c729f85d8dde46a92c071d2826ea6afb77d850f46894125de7cc51baa77",
+        "date": "2026-03-17"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.2.8",
+      "kind": "cmake",
+      "version": "4.2.8",
+      "label": "CMake 4.2.8",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.2.8/cmake-4.2.8-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.2.8",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "a0e4ee045299503ff1ed32a15cc6f1ae86ce64dd817146b026973d40c57b90ff",
+      "size": 17407244,
+      "expandedSize": 67042428,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.2.8 (2026-09-04) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.2.8/cmake-4.2.8.tar.gz",
+        "sha256": "f1fbcf2756029e14fb4ff37b4582d6c81a51f43d5ffa7b0849fccbf53cf39bf9",
+        "date": "2026-09-04"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.2.7",
+      "kind": "cmake",
+      "version": "4.2.7",
+      "label": "CMake 4.2.7",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.2.7/cmake-4.2.7-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.2.7",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "2146d58e274b005f219c47bd3dbe80890410592333f2c72e7fc0f458d933d728",
+      "size": 17409024,
+      "expandedSize": 67041622,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.2.7 (2026-06-17) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.2.7/cmake-4.2.7.tar.gz",
+        "sha256": "9c846a49e783d1c2d31efc8e7fdca72861e43419887a44521a4b837a714e9c4a",
+        "date": "2026-06-17"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.2.6",
+      "kind": "cmake",
+      "version": "4.2.6",
+      "label": "CMake 4.2.6",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.2.6/cmake-4.2.6-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.2.6",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "5af658a82f6ba2b63fc39bb789ed3432517583c8898654ec8a5d3958f336ac76",
+      "size": 17399468,
+      "expandedSize": 67040722,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.2.6 (2026-05-21) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.2.6/cmake-4.2.6.tar.gz",
+        "sha256": "e2da20ffaaa3213a9a9972ff8139915228c5e59b0dbb8a2240cdeab646748648",
+        "date": "2026-05-21"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.2.5",
+      "kind": "cmake",
+      "version": "4.2.5",
+      "label": "CMake 4.2.5",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.2.5/cmake-4.2.5-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.2.5",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "5f7a8ed2f932870c6563b00d0cc66e17524cf002719721f08e720953cbaa7d59",
+      "size": 17409488,
+      "expandedSize": 67038058,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.2.5 (2026-04-21) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.2.5/cmake-4.2.5.tar.gz",
+        "sha256": "946ee049ec45e5698b1e2e93c008a9c5f79b4346a0a7389c5d6d3c682715d308",
+        "date": "2026-04-21"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.2.4",
+      "kind": "cmake",
+      "version": "4.2.4",
+      "label": "CMake 4.2.4",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.2.4/cmake-4.2.4-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.2.4",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "1b585612be6995b7e517b28a50e9e459cd05885597f4101f3ce96d3924895b0f",
+      "size": 17398652,
+      "expandedSize": 67032154,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.2.4 (2026-03-27) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.2.4/cmake-4.2.4.tar.gz",
+        "sha256": "93e02d41330250d12362541c63963a469e7c24fb894fab6dbb30082a0a1f0edd",
+        "date": "2026-03-27"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
+      "id": "cmake-4.2.3",
+      "kind": "cmake",
+      "version": "4.2.3",
+      "label": "CMake 4.2.3",
+      "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.2.3/cmake-4.2.3-aarch64-linux-android.tar.xz",
+      "archiveRoot": "cmake-4.2.3",
+      "minApi": 26,
+      "prerelease": false,
+      "sha256": "7ab8a39681ac380beaf9001bcb47187108229c80c827a29efc5a2d5ab524d7c8",
+      "size": 17406076,
+      "expandedSize": 67019843,
+      "ninja": "1.13.2",
+      "companions": [],
+      "source": "Kitware CMake 4.2.3 (2026-01-27) + Ninja 1.13.2, Android NDK r27d",
+      "upstream": {
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.2.3/cmake-4.2.3.tar.gz",
+        "sha256": "7efaccde8c5a6b2968bad6ce0fe60e19b6e10701a12fce948c2bf79bac8a11e9",
+        "date": "2026-01-27"
+      },
+      "build": {
+        "packager": "926aea419801355e5ebe0ca9ce4b8381cc562d36",
+        "date": "2026-12-15"
+      }
+    },
+    {
       "id": "cmake-4.1.2",
       "kind": "cmake",
       "version": "4.1.2",

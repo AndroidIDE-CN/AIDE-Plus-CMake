@@ -75,7 +75,7 @@ through 3.16 and Android from 3.17. If this changes upstream, publication stops 
 
 ## Releases
 
-Every day at 03:17 UTC, `release.yml` checks all public stable Kitware releases and Google's
+When run manually from the Actions tab (there is no schedule), `release.yml` checks all public stable Kitware releases and Google's
 [`repository2-3.xml`](https://dl.google.com/android/repository/repository2-3.xml). It combines these sets.
 
 - All stable releases of 4.x and every later major, including `.0` and every patch. Drafts, previews and RCs are excluded.
@@ -85,7 +85,7 @@ Every day at 03:17 UTC, `release.yml` checks all public stable Kitware releases 
   is dropped and `3.6.4111459` maps to `3.6.0`. Each version must match a stable Kitware release.
 
 Discovery removes published versions, permanent `skip` entries and retries on hold. It takes up to 20 versions in
-numeric descending order, with eight concurrent builds and per-version locking. Later daily runs drain the backlog.
+numeric descending order, with eight concurrent builds and per-version locking. Later manual runs drain the backlog.
 Future major releases inherit the latest recipe. Every version independently passes ELF, reproducibility and arm64
 smoke checks before publishing. Even a partial failure or empty plan triggers an index rebuild from all public releases.
 `ci.yml` and the index job validate the schema and uniqueness. The index job also rejects loss of an existing package.

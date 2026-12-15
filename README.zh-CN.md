@@ -66,7 +66,7 @@ Kitware 从 [3.17.0](https://github.com/Kitware/CMake/blob/v3.17.0/Source/cmStat
 
 ## 发布
 
-`release.yml` 每天 03:17 UTC 读取 Kitware 的全部公开正式 Release 和 Google SDK 的
+`release.yml` 只在手动运行时（Actions 页 → release → Run workflow，不设定时任务）读取 Kitware 的全部公开正式 Release 和 Google SDK 的
 [`repository2-3.xml`](https://dl.google.com/android/repository/repository2-3.xml)，按以下规则取并集。
 
 - 4.x 和更高主版本收录所有正式版，包括 `.0` 和每个补丁，不含 rc、预发布版和草稿。
@@ -75,14 +75,14 @@ Kitware 从 [3.17.0](https://github.com/Kitware/CMake/blob/v3.17.0/Source/cmStat
   `3.6.4111459` 对应 `3.6.0`。仅构建能匹配到 Kitware 正式源码的版本。
 
 去掉已发布、`skip` 和暂不可重试的版本，按数字版本从新到旧每轮最多 20 个，最多并行 8 个，同版本互斥。
-积压由后续每天的任务接续。新主版本默认沿用最新配方。各版本独立通过 ELF、可复现归档和 arm64 冒烟检查后
+积压由之后的手动运行接续。新主版本默认沿用最新配方。各版本独立通过 ELF、可复现归档和 arm64 冒烟检查后
 才发布。即使部分失败或队列为空，仍从全部公开 Release 重建索引。`ci.yml` 和推送索引前都运行索引校验，
 发现无效字段、重复条目或重建时缺少既有包会阻止更新。
 
 ### 失败处理和手动操作
 
 [`failed.json`](failed.json) 记录失败次数、UTC 时间、原因、运行与作业链接。首次失败后至少等 24 小时，
-在后续定时运行中最多再试两次。累计 3 次失败后标为 `manual` 并自动开
+在之后的手动运行中最多再试两次。累计 3 次失败后标为 `manual` 并自动开
 [`build-failure` 工单](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/issues?q=label%3Abuild-failure)。
 同版后续失败追加评论，成功发布后清除失败记录并关闭工单。永久跳过时在 `repository.json` 的 `skip`
 中以版本为键，写明具体原因和失败运行链接。

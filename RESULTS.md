@@ -8,7 +8,7 @@ Kitware 当时的最新正式版 4.5.1。每包均含 Ninja 1.13.2，目标为 a
 - 公开仓库（MIT）：<https://github.com/AndroidIDE-CN/AIDE-Plus-CMake>
 - 索引：<https://raw.githubusercontent.com/AndroidIDE-CN/AIDE-Plus-CMake/main/index.json>
 - `ci.yml`：PR 和 main 推送运行单测与索引检查。[打包代码 CI](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49305657999) 通过，11 项本地单测通过。
-- `release.yml`：先手动验证 [4.1.2](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49297875107)，确认公开资产和索引后启用每日 03:17 UTC 检查。手动留空版本可补齐，指定版本并设置 `force=true` 可在原标签下重打。仅跟踪正式版，含旧分支补丁版；每轮最多 20 个，最多并行 8 个，同版本互斥。
+- `release.yml`：先手动验证 [4.1.2](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49297875107)，确认公开资产和索引后可手动补齐（2026-12-15 起不设定时任务）。手动留空版本可补齐，指定版本并设置 `force=true` 可在原标签下重打。仅跟踪正式版，含旧分支补丁版；每轮最多 20 个，最多并行 8 个，同版本互斥。
 - `package.yml`：核对 Kitware 源码官方 SHA-256、Ninja 官方标签提交及源码摘要、Google NDK r27d 摘要与版本。在 x86_64 上交叉编译，`readelf` 校验全部 ELF 的 AArch64 动态 PIE、`/system/bin/linker64`、系统库白名单及 API 26 符号。对同一安装树打包两次，要求摘要一致。
 - 各版本独立冒烟后才发布，最后按全部公开 Release 重建 `main/index.json`，推送冲突则重新生成。下表逐条核对了公开资产名、URL、GitHub SHA-256、字节数、构建提交、冒烟与发布任务，以及 raw 索引和本地索引。另下载了公开的 4.1.2 归档，重新计算 SHA-256 并对比目录。
 

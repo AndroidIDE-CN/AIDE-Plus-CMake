@@ -3,10 +3,21 @@ import unittest
 from unittest.mock import patch
 
 from packager.failures import diagnostic, reconcile, sync_issues
-from packager.upstream import select
+from packager.upstream import plan, select
 
 
 class FailureTests(unittest.TestCase):
+    @patch('packager.upstream.download')
+    @patch('packager.upstream.releases')
+    def test_manual_retry_respects_holds(self, releases, download):
+        download.return_value.read_bytes.return_value = '<repo><remotePackage path="cmake;3.6.0"/></repo>'
+        releases.side_effect = [[], [dict(tag_name='v'+v, prerelease=False) for v in ('4.1.9','4.1.8')]]
+        failures = {'4.1.9': {'attempts': 3}, '4.1.8': {'attempts': 1}}
+        with patch('packager.upstream.json.loads', return_value=failures):
+            self.assertEqual(plan('', False, True), ['4.1.8'])
+        with self.assertRaises(ValueError):
+            plan('4.1.9', False, True)
+
     def test_failures_delay_dedup_hold_and_recovery(self):
         v = '4.0.1'
         start = datetime(2026, 12, 15, tzinfo=timezone.utc)

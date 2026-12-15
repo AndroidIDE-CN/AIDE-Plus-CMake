@@ -12,6 +12,10 @@ on:
         description: Rebuild and replace this repository's release for one version.
         type: boolean
         default: false
+      retry_failed:
+        description: Include pending retries in discovery before 24h after a fix. Leave version blank.
+        type: boolean
+        default: false
 permissions: {}
 defaults:
   run:
@@ -35,7 +39,10 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 -m packager plan --version "$VERSION" ${{ inputs.force && '--force' || '' }}
+        run: >-
+          python3 -m packager plan --version "$VERSION"
+          ${{ inputs.force && '--force' || '' }}
+          ${{ inputs.retry_failed && '--retry-failed' || '' }}
   package:
     needs: plan
     if: needs.plan.outputs.versions != '[]' && github.ref == 'refs/heads/main'

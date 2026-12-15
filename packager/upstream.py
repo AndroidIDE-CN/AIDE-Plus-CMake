@@ -102,9 +102,11 @@ def select(upstream, published, config=CONFIG, *, sdk=(), failures=None, now=Non
     return sorted(wanted, key=key, reverse=True)[:config['limit']]
 
 
-def plan(version, force):
+def plan(version, force, retry_failed=False):
     if force and not version:
         raise ValueError('force requires one explicit version')
+    if version and retry_failed:
+        raise ValueError('use either version or retry-failed')
     if version:
         key(version)
     published = {r['tag_name'] for r in releases(REPO)}
@@ -113,6 +115,9 @@ def plan(version, force):
     with TemporaryDirectory() as directory:
         sdk = sdk_versions(download(SDK_URL, Path(directory)/'repository.xml').read_bytes())
     failures = json.loads((ROOT/'failed.json').read_bytes())
+    if retry_failed:
+        # An operator can expedite retries after a fix, but not clear manual holds.
+        failures = {v: f for v, f in failures.items() if f['attempts'] >= MAX_ATTEMPTS}
     return select(releases('Kitware/CMake'), published, sdk=sdk, failures=failures)
 
 

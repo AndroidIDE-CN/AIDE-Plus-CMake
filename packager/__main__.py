@@ -15,6 +15,7 @@ def main():
     p = sub.add_parser('plan')
     p.add_argument('--version', default='')
     p.add_argument('--force', action='store_true')
+    p.add_argument('--retry-failed', action='store_true')
     sub.add_parser('index')
     sub.add_parser('check')
     sub.add_parser('failures')
@@ -28,7 +29,7 @@ def main():
             p.add_argument('--jobs', type=int, default=4)
     args = parser.parse_args()
     if args.command == 'plan':
-        versions = json.dumps(plan(args.version, args.force))
+        versions = json.dumps(plan(args.version, args.force, args.retry_failed))
         print(versions)
         if 'GITHUB_OUTPUT' in os.environ:
             with open(os.environ['GITHUB_OUTPUT'], 'a') as out:

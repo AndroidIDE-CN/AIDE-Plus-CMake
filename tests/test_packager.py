@@ -8,7 +8,7 @@ from packager.build import api26_libuv, patch_cmake
 from packager.elf import dependencies
 from packager.index import check, filename, identify
 from packager.package import toolchain
-from packager.upstream import CONFIG, SOURCES, api, checksum, key, select
+from packager.upstream import SOURCES, api, checksum, key, sdk_versions, select
 
 
 class PackagerTests(unittest.TestCase):
@@ -53,23 +53,31 @@ static int spawn(void) {
         for value in ('v4.1.2', '4.1', '4.1.2-1', '../4.1.2'):
             with self.subTest(value=value), self.assertRaises(ValueError): key(value)
 
-    def test_initial_versions_cover_the_requested_catalog(self):
-        expected = {'4.5.1','4.1.2','4.1.1','4.1.0','4.0.3','4.0.2','3.31.6','3.31.5',
-                    '3.31.4','3.31.1','3.31.0','3.30.5','3.30.4','3.30.3','3.29.3','3.25.1',
-                    '3.22.1','3.18.1','3.10.2','3.6.0'}
-        self.assertEqual(set(CONFIG['initial']), expected)
-        self.assertEqual(len(expected), CONFIG['limit'])
+    def test_sdk_packages(self):
+        xml = '''<repo xmlns="urn:google">
+        <remotePackage path="cmake;3.6.4111459"/><remotePackage path="cmake;3.10.2.4988404"/>
+        <remotePackage path="cmake;3.31.1"/><remotePackage path="ndk;27.0.0"/>
+        <remotePackage path="cmake;4.0.0-rc1"/>
+        <remotePackage path="cmake;5.0.0"><revision><preview>1</preview></revision></remotePackage>
+        </repo>'''
+        self.assertEqual(sdk_versions(xml), {'3.6.0', '3.10.2', '3.31.1'})
+        with self.assertRaises(ValueError):
+            sdk_versions('<repo/>')
 
-    def test_select_includes_patches_skips_previews_and_obeys_cap(self):
-        def rel(tag, date, preview=False):
-            return {'tag_name':tag,'published_at':date,'prerelease':preview}
-        releases = [rel('v4.5.2','2026-12-20T00:00:00Z'),rel('v4.5.1','2026-12-20T00:00:00Z'),
-                    rel('v9.0.0-rc1','2026-12-21T00:00:00Z',True)]
-        config = {'initial':[],'skip':{},'since':'2026-12-14T00:00:00Z','limit':5}
-        self.assertEqual(select(releases, {'4.5.1'}, config), ['4.5.2'])
+    def test_select_numeric_latest_and_all_stable_from_four(self):
+        releases = [dict(tag_name='v'+v, prerelease=False) for v in
+                    ('3.5.2','3.6.0','3.6.3','3.31.1','3.31.2','3.31.10','3.31.9','4.0.0',
+                     '4.0.1','4.1.3','5.0.0','5.0.1','5.0.2-rc1')]
+        releases.extend([dict(tag_name='v5.1.0', prerelease=True),
+                         dict(tag_name='v5.1.1', prerelease=False, draft=True)])
+        config = dict(initial=['3.31.1'], skip={'4.1.3': 'held'}, limit=20)
+        expected = ['5.0.1','5.0.0','4.0.1','4.0.0','3.31.10','3.31.1','3.6.3','3.6.0']
+        self.assertEqual(select(releases, {'3.31.9'}, config, sdk={'3.6.0'}), expected)
+        self.assertEqual(select(releases, {'5.0.1'}, dict(config, limit=2)), ['5.0.0','4.0.1'])
+        self.assertEqual(select(releases, expected, config), [])
 
     def test_index_keeps_legacy_installer_fields_and_ninja_version(self):
-        meta = dict(identify('4.1.2'),ninja='1.13.2',sha256='a'*64,size=123,expandedSize=500,
+        meta = dict(identify('4.1.2'),ninja='1.13.2',companions=[],sha256='a'*64,size=123,expandedSize=500,
                     prerelease=False,source='official source',upstream={'url':'https://github.com/Kitware/CMake/releases/download/v4.1.2/cmake-4.1.2.tar.gz','sha256':'b'*64,'date':'2025-09-30'},
                     build={'packager':'c'*40,'date':'2026-12-14'})
         meta.update(url='https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/releases/download/4.1.2/cmake-4.1.2-aarch64-linux-android.tar.xz')

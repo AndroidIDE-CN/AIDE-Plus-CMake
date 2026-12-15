@@ -8,13 +8,17 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / 'repository.json').read_text())
 SOURCES = json.loads((ROOT / 'sources.json').read_text())
 REPO = CONFIG['repository']
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+')
+SDK_URL = 'https://dl.google.com/android/repository/repository2-3.xml'
+MAX_ATTEMPTS = 3
 
 
 def key(version):
@@ -62,14 +66,40 @@ def releases(repo):
         page += 1
 
 
-def select(upstream, published, config=CONFIG):
-    wanted = set(config['initial'])
+def sdk_versions(xml):
+    versions = set()
+    for package in ET.fromstring(xml).findall('.//{*}remotePackage'):
+        match = re.fullmatch(r'cmake;([0-9]+\.[0-9]+\.[0-9]+)(?:\.[0-9]+)?', package.get('path', ''))
+        if not match or package.find('{*}revision/{*}preview') is not None:
+            continue
+        # The first SDK release used the Android build ID in place of micro.
+        v = match[1]
+        versions.add('3.6.0' if v == '3.6.4111459' else v)
+    if not versions:
+        raise ValueError('No CMake packages in Google SDK repository')
+    return versions
+
+
+def select(upstream, published, config=CONFIG, *, sdk=(), failures=None, now=None):
+    extras = set(config.get('initial', ())) | set(sdk)
+    wanted, latest = set(), {}
     for release in upstream:
         v = release['tag_name'].removeprefix('v')
-        if (not release['prerelease'] and VERSION.fullmatch(v)
-                and release['published_at'] >= config['since']):
+        if release.get('draft') or release['prerelease'] or not VERSION.fullmatch(v):
+            continue
+        major, minor, patch = key(v)
+        if major >= 4 or v in extras:
             wanted.add(v)
-    return sorted(wanted - set(published) - set(config['skip']), key=key, reverse=True)[:config['limit']]
+        if major == 3 and minor >= 6 and (minor not in latest or patch > key(latest[minor])[2]):
+            latest[minor] = v
+    wanted.update(latest.values())
+    wanted.difference_update(published, config['skip'])
+    now = now or datetime.now(timezone.utc)
+    for v, failure in (failures or {}).items():
+        if (failure['attempts'] >= MAX_ATTEMPTS or
+                now - datetime.fromisoformat(failure['lastFailure']) < timedelta(days=1)):
+            wanted.discard(v)
+    return sorted(wanted, key=key, reverse=True)[:config['limit']]
 
 
 def plan(version, force):
@@ -80,7 +110,10 @@ def plan(version, force):
     published = {r['tag_name'] for r in releases(REPO)}
     if version:
         return [version] if force or version not in published else []
-    return select(releases('Kitware/CMake'), published)
+    with TemporaryDirectory() as directory:
+        sdk = sdk_versions(download(SDK_URL, Path(directory)/'repository.xml').read_bytes())
+    failures = json.loads((ROOT/'failed.json').read_bytes())
+    return select(releases('Kitware/CMake'), published, sdk=sdk, failures=failures)
 
 
 def cmake_url(version):

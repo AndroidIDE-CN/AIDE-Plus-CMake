@@ -24,7 +24,8 @@
       "build": {
         "packager": "c030ca0cebdfe8e9abbdada82d3c4b6ddfe1d8cd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-4.1.2",
@@ -48,7 +49,8 @@
       "build": {
         "packager": "340c40fe3939716c1d38cac78648d2c2dc97321a",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-4.1.1",
@@ -72,7 +74,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-4.1.0",
@@ -96,7 +99,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-4.0.3",
@@ -120,7 +124,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-4.0.2",
@@ -144,7 +149,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.31.6",
@@ -168,7 +174,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.31.5",
@@ -192,7 +199,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.31.4",
@@ -216,7 +224,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.31.1",
@@ -240,7 +249,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.31.0",
@@ -264,7 +274,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.30.5",
@@ -288,7 +299,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.30.4",
@@ -312,7 +324,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.30.3",
@@ -336,7 +349,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.29.3",
@@ -360,7 +374,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.25.1",
@@ -384,7 +399,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.22.1",
@@ -408,7 +424,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.18.1",
@@ -432,7 +449,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.10.2",
@@ -456,7 +474,8 @@
       "build": {
         "packager": "0be45c9581994451cbd957ec4a4c9db5bd9065bd",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     },
     {
       "id": "cmake-3.6.0",
@@ -480,7 +499,8 @@
       "build": {
         "packager": "74286e99b0b5782c8d199d6235122fd88870c769",
         "date": "2026-12-14"
-      }
+      },
+      "companions": []
     }
   ]
 }

@@ -23,8 +23,9 @@
   `cmake-<版本>-SHA-256.txt`，按完整文件名唯一匹配并在解压前核对源码 SHA-256。
 - **Ninja 1.13.2**：固定到 `ninja-build/ninja` 官方发布标签和提交；核对标签指向的提交，并校验下载的源码归档 SHA-256。
 - **NDK r27d / 27.3.13750724**：固定 Google `repository2-3.xml` 发布的 SHA-1，且检查 `source.properties` 中的确切版本。
-- **OpenSSL 3.5.10**（本批 3.18.1 起）：官方源码 Release 与固定 GitHub SHA-256。3.6.0 和 3.10.2
-  内置的旧版 curl 不兼容此 OpenSSL，不启用内置 HTTPS 下载；需要 HTTPS 时请选择较新的 CMake。
+- **OpenSSL 3.5.10** 从 CMake 3.18 系列起使用，固定官方源码 Release 与 GitHub SHA-256。为兼容旧版
+  curl 和 libarchive，3.6–3.17 系列统一关闭内置 HTTPS 下载。需要 HTTPS 的项目请选择 3.18 或更新版。
+  API 26 缺少 `iconv`，新版 libarchive 使用无 `iconv` 的实现，旧字符集的文件名转码能力有限。
 
 发布前用 `readelf` 检查包内全部 ELF：AArch64 ELF64、PIE、Android linker、动态库依赖均在允许范围、无
 RPATH/RUNPATH，所有导入符号都能在 NDK API-26 stubs 中解析。归档只有一个顶层目录；路径、权限、uid/gid
@@ -49,33 +50,54 @@ CMake 4.1.2 对比 Homu 解包目录有 3,913 个普通文件；它的 CMake 四
 稳定地址：<https://raw.githubusercontent.com/AndroidIDE-CN/AIDE-Plus-CMake/main/index.json>。它由该仓库所有
 公开 Release 重新生成，记录上游和包的摘要/大小、archiveRoot、`minApi`、预发布状态、来源、打包提交/日期与
 Ninja 版本，CMake 按版本从新到旧排序。索引条目沿用 `ToolchainPackage` 字段，并包在共用索引规格要求的
-`format` / `repository` / `packages` 外层中。当前 AIDE+ `ToolchainCatalog` 读取内置 `catalog.json` 的 JSON
-数组，因此远端适配器需取这里的 `packages` 数组（或加远端索引封装），不能把整个对象直接传给 Gson。已有
-相同 ID 或安装目录的旧 CMake 项必须替换而不是并列追加；与其他来源版本重合时要协调 ID 和 `directoryName`，
-确保目录唯一并通过 `ToolchainCatalog` 的 ID 唯一性检查。
+`format` / `repository` / `packages` 外层中。AIDE+ 直接读取远端索引，新增版本无需更新 App。
+每个 CMake 包的 `companions` 都是空数组，Ninja 随包安装。生成索引时也为早期 Release 补齐这个字段。
 
 `ToolchainInstaller` 已要求 `bin/cmake` 和 `bin/ninja`，安装到 `android-sdk/cmake/<版本>`；它也会改写 **NDK
 自带的** CMake 工具链文件，让其在 Android 上选用 `linux-aarch64` host-tag 目录。本包不需修改安装器布局。
-`CmakeToolchainSelection` 已为旧项目配置 CMake 4 策略版本。替换旧来源前先验证目录合并与安装。
+`CmakeToolchainSelection` 已为旧项目配置 CMake 4 策略版本。
 
 ### 宿主系统名兼容
 
-用 Homu 3.6.0、3.10.2、3.18.1、3.22.1 和 4.1.2 的真实可执行文件配置工程：3.18 之前报告
-`CMAKE_HOST_SYSTEM_NAME=Linux`，3.18 开始报告 `Android`。新版 CMake 源码增加 Android 宿主检测；旧版从
-`uname` 取得 Linux。本仓库按 CMake 原有版本行为构建与冒烟。尤其 4.1.2 包运行时报告 `Android`，和 Homu
-4.1.2 一致，不需 AIDE+ 改宿主识别。若上游未来版本改变结果，arm64 冒烟会在发布前失败；应显式处理 AIDE+
-宿主逻辑，不能悄悄改写 CMake 的报告值。
+Homu 3.6.0、3.10.2 实测报告 `CMAKE_HOST_SYSTEM_NAME=Linux`，3.18.1、3.22.1 和 4.1.2 报告 `Android`。
+Kitware 从 [3.17.0](https://github.com/Kitware/CMake/blob/v3.17.0/Source/cmStateSnapshot.cxx) 起检测
+`__ANDROID__`，旧版从 `uname` 取得 Linux。冒烟要求 3.6–3.16 报告 `Linux`，3.17 起报告 `Android`。
+如果上游以后改变行为，冒烟将阻止发布，需要先核对 AIDE+ 的宿主处理逻辑。
 
 ## 发布
 
-`ci.yml` 运行单测和索引检查。[4.1.2 首次发布](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/actions/runs/49297875107)
-验证通过后，`release.yml` 每天 03:17 UTC 检查 Kitware 正式版（含旧分支补丁版，不含预览版）。每次最多
-20 个版本，并行上限 8，同版本互斥。每个版本独立通过 arm64 冒烟才发布，个别失败不阻止其他版本入库。
-最后从全部公开 Release 重建索引，即使本轮没有新包也能修复索引。手动运行可指定 `version`，留空自动补齐；
-仅在指定版本且 `force=true` 时重打已发布版本。确认无法构建的版本在 `repository.json` 的 `skip` 中记录原因。
+`release.yml` 每天 03:17 UTC 读取 Kitware 的全部公开正式 Release 和 Google SDK 的
+[`repository2-3.xml`](https://dl.google.com/android/repository/repository2-3.xml)，按以下规则取并集。
 
-工作流顶层权限为空；构建与冒烟只读，只有 Release 和索引更新 job 申请 `contents: write`。第三方 Actions
-固定到提交 SHA。仅允许替换本仓库自有 Release 的资产，不改动其他仓库的 Release。
+- 4.x 和更高主版本收录所有正式版，包括 `.0` 和每个补丁，不含 rc、预发布版和草稿。
+- 3.x 从 3.6 起，每个次版本取补丁号最大的正式版。旧分支有新补丁时自动加入，已发布的旧包继续保留。
+- 加上 SDK 的 `cmake` 包和 `repository.json` 中 `initial` 的补充版本。去掉 SDK 第四段构建号，
+  `3.6.4111459` 对应 `3.6.0`。仅构建能匹配到 Kitware 正式源码的版本。
+
+去掉已发布、`skip` 和暂不可重试的版本，按数字版本从新到旧每轮最多 20 个，最多并行 8 个，同版本互斥。
+积压由后续每天的任务接续。新主版本默认沿用最新配方。各版本独立通过 ELF、可复现归档和 arm64 冒烟检查后
+才发布。即使部分失败或队列为空，仍从全部公开 Release 重建索引。`ci.yml` 和推送索引前都运行索引校验，
+发现无效字段、重复条目或重建时缺少既有包会阻止更新。
+
+### 失败处理和手动操作
+
+[`failed.json`](failed.json) 记录失败次数、UTC 时间、原因、运行与作业链接。首次失败后至少等 24 小时，
+在后续定时运行中最多再试两次。累计 3 次失败后标为 `manual` 并自动开
+[`build-failure` 工单](https://github.com/AndroidIDE-CN/AIDE-Plus-CMake/issues?q=label%3Abuild-failure)。
+同版后续失败追加评论，成功发布后清除失败记录并关闭工单。永久跳过时在 `repository.json` 的 `skip`
+中以版本为键，写明具体原因和失败运行链接。
+
+查看作业日志并将修复合入 `main` 后，在 Actions → release → Run workflow 操作，或运行以下命令。
+
+```sh
+gh workflow run release.yml --ref main                         # 正常补齐
+gh workflow run release.yml --ref main -f version=3.17.5       # 指定未发布版本，包括 manual
+gh workflow run release.yml --ref main -f retry_failed=true    # 本轮发现允许提前重试，仍跳过 manual
+gh workflow run release.yml --ref main -f version=3.17.5 -f force=true  # 原标签替换本仓库已有资产
+```
+
+工作流顶层权限为空。构建与冒烟只读，只有发布与索引任务申请 `contents: write`，索引任务用 `actions: read`
+读取失败作业。仅工单任务申请 `issues: write`。第三方 Actions 固定到提交 SHA。
 
 ## 本机构建
 
